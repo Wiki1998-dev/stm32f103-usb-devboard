@@ -1,0 +1,10 @@
+# KiCad transient/lock files
+~*.lck
+*-backups/*.bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+
+# OS cruft
+.DS_Store
+Thumbs.db
