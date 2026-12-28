@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "STM32F103 PCB")
-		(date "29.07.2026")
-		(rev "0.1")
+		(date "28.12.2026")
+		(rev "0.2")
 		(company "Waqar")
 	)
 	(lib_symbols
@@ -5526,7 +5526,7 @@
 		)
 		(uuid "08663474-b821-4842-9d0f-6673490837be")
 	)
-	(label "USART1_RX"
+	(label "USART1_TX"
 		(at 182.88 109.22 0)
 		(effects
 			(font
@@ -5576,7 +5576,7 @@
 		)
 		(uuid "3b6e3b41-5417-431e-adee-f3b6799573cb")
 	)
-	(label "USART1_TX"
+	(label "USART1_RX"
 		(at 182.88 111.76 0)
 		(effects
 			(font
