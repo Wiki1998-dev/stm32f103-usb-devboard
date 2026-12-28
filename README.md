@@ -157,6 +157,7 @@ These values reflect JLCPCB's standard capability limits at the time of design a
 3. **Programming via USART:** Connect a 3.3 V USB-to-serial adapter to the USART header, set SW1 to BOOT0 high, press RESET, and flash with STM32CubeProgrammer (UART). Set SW1 back to low and press RESET to run the program.
 4. **Serial communication:** Use the USART header (USART1 on PA9/PA10, 3.3 V logic) for UART-based debugging or communication.
 5. **I2C peripherals:** Connect external I2C devices to the I2C header (SDA, SCL, 3.3V, GND).
+6. **Firmware:** [`firmware/`](firmware/README.md) contains firmware for this board with a command line on USART and USB, a hardware self-test and a production test program. It has been tested in simulation, not yet on a real board.
 
 ## 10. Repository Structure
 
@@ -178,6 +179,7 @@ These values reflect JLCPCB's standard capability limits at the time of design a
 │   ├── gerbers/          # Fabrication-ready Gerber, drill, pick-and-place, and job files
 │   ├── step/             # Exported 3D STEP model of the assembled board
 │   └── bom.csv           # Bill of materials for assembly
+├── firmware/             # Firmware, its tests and the production test program
 ├── libraries/            # 3D models; the board links to the USB connector model here
 ├── README.md
 └── LICENSE

@@ -1,0 +1,56 @@
+name: Firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: firmware
+    env:
+      RENODE: 1.15.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build cppcheck \
+            gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Build
+        run: |
+          cmake -G Ninja -B build/target -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake
+          cmake --build build/target
+      - name: Unit tests
+        run: |
+          cmake -G Ninja -B build/host
+          cmake --build build/host
+          ctest --test-dir build/host --output-on-failure
+          python3 -m unittest discover -s tests/tools
+      - name: Static analysis
+        run: >
+          cppcheck --enable=warning,style,performance,portability --std=c11 --quiet
+          --error-exitcode=1 --suppress='*:third_party/*' --suppress=missingIncludeSystem
+          -DSTM32F103xB -Isrc -Ithird_party/cmsis/include src
+      - name: Simulation
+        run: |
+          mkdir -p "$RUNNER_TEMP/renode"
+          curl -fsSL "https://github.com/renode/renode/releases/download/v$RENODE/renode-$RENODE.linux-portable.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP/renode" --strip-components=1
+          python3 -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          pip install -r "$RUNNER_TEMP/renode/tests/requirements.txt"
+          "$RUNNER_TEMP/renode/renode-test" -r build/simulation tests/renode/devboard.robot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devboard-firmware
+          path: |
+            firmware/build/target/devboard.bin
+            firmware/build/target/devboard.hex

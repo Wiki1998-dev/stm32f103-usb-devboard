@@ -8,3 +8,8 @@ _autosave-*
 # OS cruft
 .DS_Store
 Thumbs.db
+
+# Firmware build and test output
+firmware/build/
+__pycache__/
+factory_log.csv

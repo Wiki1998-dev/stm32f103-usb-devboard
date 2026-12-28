@@ -1,0 +1,36 @@
+# renode -e "include @devboard.resc" from this directory; needs a built firmware
+$elf?=$ORIGIN/../../build/target/devboard.elf
+$bin?=$ORIGIN/../../build/target/devboard.bin
+
+using sysbus
+mach create "devboard"
+machine LoadPlatformDescription $ORIGIN/devboard.repl
+
+machine PyDevFromFile $ORIGIN/rcc.py 0x40021000 0x400 True "rcc"
+machine PyDevFromFile $ORIGIN/adc.py 0x40012400 0x400 True "adc1"
+machine PyDevFromFile $ORIGIN/i2c.py 0x40005800 0x400 True "i2c2"
+machine PyDevFromFile $ORIGIN/port.py 0x40010800 0x400 True "port_a"
+machine PyDevFromFile $ORIGIN/port.py 0x40010C00 0x400 True "port_b"
+machine PyDevFromFile $ORIGIN/port.py 0x40011000 0x400 True "port_c"
+machine PyDevFromFile $ORIGIN/registers.py 0x40022000 0x400 True "flash_regs"
+machine PyDevFromFile $ORIGIN/registers.py 0x40010000 0x400 True "afio"
+machine PyDevFromFile $ORIGIN/registers.py 0x40005C00 0x400 True "usb"
+machine PyDevFromFile $ORIGIN/registers.py 0xE0042000 0x400 True "dbgmcu"
+
+sysbus WriteDoubleWord 0x1FFFF7E0 0xFFFF0080
+sysbus WriteDoubleWord 0x1FFFF7E8 0x0667FF31
+sysbus WriteDoubleWord 0x1FFFF7EC 0x34385052
+sysbus WriteDoubleWord 0x1FFFF7F0 0x43162349
+
+# Runs at every reset. The resistors are those of the board: R3 on USB D+, R4
+# and R5 on the I2C lines, R6 on BOOT1.
+macro reset
+"""
+    sysbus WriteDoubleWord 0x40010BF0 0x1000
+    sysbus WriteDoubleWord 0x40010FF0 0x0C00
+    sysbus WriteDoubleWord 0x40010FF4 0x0004
+    sysbus LoadSymbolsFrom $elf
+    sysbus LoadBinary $bin 0x08000000
+    cpu VectorTableOffset 0x08000000
+"""
+runMacro $reset
