@@ -7,10 +7,174 @@
 	(title_block
 		(title "STM32F103 PCB")
 		(date "28.12.2026")
-		(rev "0.2")
+		(rev "0.3")
 		(company "Waqar")
 	)
 	(lib_symbols
+		(symbol "Switch:SW_Push"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "SW_Push"
+				(at 0 -1.524 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Push button switch, generic, two pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_Push_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x04_Pin"
 			(pin_names
 				(offset 1.016)
@@ -1590,7 +1754,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MCU_ST_STM32F1:STM32F103C8Tx"
+		(symbol "MCU_ST_STM32F1:STM32F103CBTx"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1607,7 +1771,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "STM32F103C8Tx"
+			(property "Value" "STM32F103CBTx"
 				(at 7.62 39.37 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1630,7 +1794,7 @@
 					(justify right)
 				)
 			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f103cb.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1641,7 +1805,7 @@
 					)
 				)
 			)
-			(property "Description" "STMicroelectronics Arm Cortex-M3 MCU, 64KB flash, 20KB RAM, 72 MHz, 2.0-3.6V, 37 GPIO, LQFP48"
+			(property "Description" "STMicroelectronics Arm Cortex-M3 MCU, 128KB flash, 20KB RAM, 72 MHz, 2.0-3.6V, 37 GPIO, LQFP48"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1674,7 +1838,7 @@
 					)
 				)
 			)
-			(symbol "STM32F103C8Tx_0_1"
+			(symbol "STM32F103CBTx_0_1"
 				(rectangle
 					(start -15.24 -38.1)
 					(end 15.24 38.1)
@@ -1687,7 +1851,7 @@
 					)
 				)
 			)
-			(symbol "STM32F103C8Tx_1_1"
+			(symbol "STM32F103CBTx_1_1"
 				(pin power_in line
 					(at -5.08 40.64 270)
 					(length 2.54)
@@ -3776,7 +3940,7 @@
 		)
 		(uuid "064a11bb-7ce7-43c1-8493-37ab573dfe61")
 	)
-	(text "VBUS from USB connector (nom. 5V) Min. 22uF inp./outp. caps\n"
+	(text "VBUS from USB connector (nom. 5V) 10uF in (USB limit), 22uF out\n"
 		(exclude_from_sim no)
 		(at 56.896 80.772 0)
 		(effects
@@ -4111,16 +4275,8 @@
 		(uuid "5240d713-0259-4140-bc82-54f47247e4bc")
 	)
 	(no_connect
-		(at 274.32 101.6)
-		(uuid "585fa4d5-86c7-4d81-b6fe-184ccc0aa6f6")
-	)
-	(no_connect
 		(at 194.31 86.36)
 		(uuid "767ea2e2-861a-440b-90a5-83bd307cfd8c")
-	)
-	(no_connect
-		(at 229.87 91.44)
-		(uuid "7a8cd438-cd12-4dca-8162-83c10a497c2a")
 	)
 	(no_connect
 		(at 194.31 116.84)
@@ -4135,20 +4291,12 @@
 		(uuid "88ea66fc-9bcd-4c34-b5ac-e779940f404f")
 	)
 	(no_connect
-		(at 229.87 88.9)
-		(uuid "9545f2f0-dfea-44e3-bd3d-ad0935498cf4")
-	)
-	(no_connect
 		(at 194.31 124.46)
 		(uuid "9863f99d-1076-4dac-84ce-b293d74eafa9")
 	)
 	(no_connect
 		(at 194.31 101.6)
 		(uuid "9903517d-8cab-4a7f-a4f5-be457159844f")
-	)
-	(no_connect
-		(at 194.31 99.06)
-		(uuid "990a8a2f-b056-4a55-b30e-1800873fc9a1")
 	)
 	(no_connect
 		(at 194.31 132.08)
@@ -5038,16 +5186,6 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 109.22) (xy 194.31 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a367b4fe-56d9-4bfb-95af-9fa44dd29815")
-	)
-	(wire
-		(pts
 			(xy 158.75 69.85) (xy 161.29 69.85)
 		)
 		(stroke
@@ -5145,16 +5283,6 @@
 			(type default)
 		)
 		(uuid "b41b3916-8ff8-4dc2-a959-aa46975d72be")
-	)
-	(wire
-		(pts
-			(xy 165.1 111.76) (xy 194.31 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b42ddd2b-5bf4-4337-b3b8-ccc1154f38d9")
 	)
 	(wire
 		(pts
@@ -5526,16 +5654,6 @@
 		)
 		(uuid "08663474-b821-4842-9d0f-6673490837be")
 	)
-	(label "USART1_TX"
-		(at 182.88 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1c8ca6c8-5069-45c1-89c1-50f2f1b4c0eb")
-	)
 	(label "SWCLK"
 		(at 231.14 101.6 0)
 		(effects
@@ -5575,16 +5693,6 @@
 			(justify left bottom)
 		)
 		(uuid "3b6e3b41-5417-431e-adee-f3b6799573cb")
-	)
-	(label "USART1_RX"
-		(at 182.88 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "48536049-1efd-4208-bc6c-8cb8d1ee29d8")
 	)
 	(label "SWDIO"
 		(at 231.14 99.06 0)
@@ -5904,7 +6012,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u"
+		(property "Value" "10u"
 			(at 40.64 66.0399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7280,7 +7388,7 @@
 				)
 			)
 		)
-		(property "Value" "Crystal_GND24"
+		(property "Value" "8MHz"
 			(at 157.734 101.346 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9511,7 +9619,7 @@
 		)
 	)
 	(symbol
-		(lib_id "MCU_ST_STM32F1:STM32F103C8Tx")
+		(lib_id "MCU_ST_STM32F1:STM32F103CBTx")
 		(at 212.09 99.06 0)
 		(unit 1)
 		(body_style 1)
@@ -9532,7 +9640,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STM32F103C8Tx"
+		(property "Value" "STM32F103CBTx"
 			(at 217.932 138.684 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9555,7 +9663,7 @@
 				(justify right)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f103cb.pdf"
 			(at 212.09 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -9566,7 +9674,7 @@
 				)
 			)
 		)
-		(property "Description" "STMicroelectronics Arm Cortex-M3 MCU, 64KB flash, 20KB RAM, 72 MHz, 2.0-3.6V, 37 GPIO, LQFP48"
+		(property "Description" "STMicroelectronics Arm Cortex-M3 MCU, 128KB flash, 20KB RAM, 72 MHz, 2.0-3.6V, 37 GPIO, LQFP48"
 			(at 212.09 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -10292,6 +10400,422 @@
 			(project "Stm32pcb"
 				(path "/6ce18980-0197-42c5-9b0b-d5d1d8490705"
 					(reference "#PWR011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 194.31 109.22)
+		(uuid "3f871b67-56d5-4e90-ba21-b57c62ad9806")
+	)
+	(no_connect
+		(at 194.31 111.76)
+		(uuid "4035df2a-7256-4408-aa19-dda435212058")
+	)
+	(label "USART1_TX"
+		(at 163.83 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4a223324-e036-4ffe-9bd7-83f665674a13")
+	)
+	(label "USART1_RX"
+		(at 165.1 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "65846dd4-ae56-4ef5-a571-cf772ba28d38")
+	)
+	(label "USART1_TX"
+		(at 229.87 88.9 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1edc75d-4e28-435c-b022-0c2f2e8c5d21")
+	)
+	(label "USART1_RX"
+		(at 229.87 91.44 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e405c34c-fc38-40c5-bba8-66c198cc163d")
+	)
+	(label "BOOT1"
+		(at 194.31 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "830232b1-be86-4165-9e39-b7491e4ad186")
+	)
+	(wire
+		(pts
+			(xy 271.78 101.6) (xy 274.32 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98946b35-c439-42cd-9519-16a6a0427ad8")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 133.35 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9470579f-e561-48e1-9924-504197993072")
+		(property "Reference" "R6"
+			(at 134.366 96.774 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 134.874 102.108 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 131.572 100.33 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d131a204-b9c0-4c56-b0b6-38ef83a265b9")
+		)
+		(pin "2"
+			(uuid "ed9c23d9-4ffa-4f03-b586-28e416895b5f")
+		)
+		(instances
+			(project "Stm32pcb"
+				(path "/6ce18980-0197-42c5-9b0b-d5d1d8490705"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "BOOT1"
+		(at 133.35 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bcbe3e3f-299c-4a43-8e00-734111383911")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 133.35 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a019f481-6781-4d92-83d7-c4a11fa96b7e")
+		(property "Reference" "#PWR025"
+			(at 133.35 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 133.35 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 133.35 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 133.35 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63def6ed-1d06-4520-8942-ef3ea521fc37")
+		)
+		(instances
+			(project "Stm32pcb"
+				(path "/6ce18980-0197-42c5-9b0b-d5d1d8490705"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 132.08 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1ecd011b-4f17-43a9-b7ba-48c1f35c4f3f")
+		(property "Reference" "#PWR026"
+			(at 132.08 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 132.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 132.08 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c4b3887-f55c-48c7-8d53-7d583ac54e26")
+		)
+		(instances
+			(project "Stm32pcb"
+				(path "/6ce18980-0197-42c5-9b0b-d5d1d8490705"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 132.08 66.04) (xy 144.78 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c750345-7245-4a97-bb92-fd8a5e507e89")
+	)
+	(wire
+		(pts
+			(xy 132.08 76.2) (xy 132.08 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "446721e8-311a-419d-a196-67766e201595")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 132.08 71.12 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b17a9286-913e-422d-a334-5150d4272e06")
+		(property "Reference" "SW2"
+			(at 135.382 66.548 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RESET"
+			(at 133.858 75.946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_B3U-1000P"
+			(at 132.08 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 132.08 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9beb5494-d483-4411-bbfe-c60c107a21d3")
+		)
+		(pin "1"
+			(uuid "08c79abf-1a28-4b59-a428-a1b08dadd9fd")
+		)
+		(instances
+			(project "Stm32pcb"
+				(path "/6ce18980-0197-42c5-9b0b-d5d1d8490705"
+					(reference "SW2")
 					(unit 1)
 				)
 			)

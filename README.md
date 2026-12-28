@@ -7,7 +7,7 @@ A compact carrier/development board for the STM32F103CBTx microcontroller (ARM C
 | **MCU** | STM32F103CBTx (Cortex-M3, LQFP48) |
 | **Layers** | 2 |
 | **Interfaces** | USB (Micro-USB), USART, SWD, I2C |
-| **Revision** | 0.2 |
+| **Revision** | 0.3 |
 | **Status** | In development |
 
 ---
@@ -40,8 +40,8 @@ This repository contains the schematic, PCB layout, and manufacturing files for 
 - Micro-USB connector for 5 V power input and USB D+/D- signal routing (PA11/PA12)
 - On-board 3.3 V regulation via AMS1117-3.3 linear regulator, with power-on LED indicator
 - External HSE crystal (Y1) with associated load capacitors
-- Power-on reset with 100 nF on NRST (internal pull-up; no reset button on this revision)
-- BOOT0 slide switch (SW1)
+- Reset button (SW2) with 100 nF on NRST
+- BOOT0 slide switch (SW1) for the built-in serial bootloader
 - 4-pin SWD header for debugging and firmware programming
 - 4-pin USART header for serial communication
 - 4-pin I2C header for peripheral connectivity
@@ -57,7 +57,7 @@ The schematic is organized into two functional sections:
 5 V is supplied from the Micro-USB VBUS line and regulated to 3.3 V by an AMS1117-3.3 linear regulator (U1). Input and output decoupling capacitors are placed adjacent to the regulator, and a red LED (D1) with a current-limiting resistor provides a visual power-on indication.
 
 **Microcontroller and USB**
-The STM32F103CBTx (U2) is supported by an HSE crystal oscillator (Y1) with load capacitors, a 100 nF capacitor on NRST (the chip has an internal pull-up), and a slide switch that connects BOOT0 to GND or 3.3 V through a 10 k resistor. The VDD and VDDA supply pins are decoupled per standard ST reference design practice, with a ferrite bead isolating the VDDA analog rail. USB D+/D- lines are routed from the Micro-USB connector to PA11/PA12, with a pull-up resistor on D+ for USB full-speed device enumeration. General-purpose I/O is broken out to labeled 2.54 mm pitch headers for USART, SWD, and I2C.
+The STM32F103CBTx (U2) is supported by an HSE crystal oscillator (Y1) with load capacitors, a reset button with a 100 nF capacitor on NRST (the chip has an internal pull-up), and a slide switch that connects BOOT0 to GND or 3.3 V through a 10 k resistor. The VDD and VDDA supply pins are decoupled per standard ST reference design practice, with a ferrite bead isolating the VDDA analog rail. USB D+/D- lines are routed from the Micro-USB connector to PA11/PA12, with a pull-up resistor on D+ for USB full-speed device enumeration. General-purpose I/O is broken out to labeled 2.54 mm pitch headers for USART, SWD, and I2C.
 
 ## 4. Schematic
 
@@ -75,7 +75,7 @@ The board is a two-layer design with top-layer routing shown below. Connectors (
 
 ## 6. Connector Pinout
 
-Pin 1 is the square pad. **3.3 V is on pin 1 and GND on pin 4 of every header**; check this before connecting anything, because the pins are not labelled on the board.
+Pin 1 is the square pad. **3.3 V is on pin 1 and GND on pin 4 of every header**; check your cable against the pin names printed on the board.
 
 **SWD Header (4-pin)**
 
@@ -91,11 +91,11 @@ Pin 1 is the square pad. **3.3 V is on pin 1 and GND on pin 4 of every header**;
 | Pin | Signal |
 |-----|--------|
 | 1 | 3.3V |
-| 2 | TX (PB6, output of the STM32) |
-| 3 | RX (PB7, input of the STM32) |
+| 2 | TX (PA9, output of the STM32) |
+| 3 | RX (PA10, input of the STM32) |
 | 4 | GND |
 
-These are the remapped USART1 pins: enable the USART1 remap in firmware. Connect TX to the RX of the other device and RX to its TX.
+These are the default USART1 pins, also used by the bootloader (revisions 0.1 and 0.2 used PB6/PB7). Connect TX to the RX of the other device and RX to its TX.
 
 **I2C Header (4-pin)**
 
@@ -119,7 +119,7 @@ SCL and SDA have 2.2 k pull-ups to 3.3 V on the board.
 
 **BOOT0**
 
-SW1 selects BOOT0. Keep it low (GND) for normal boot from flash. High starts the ROM bootloader, but it cannot be used on this board: the STM32F103 bootloader only works over USART1 on PA9/PA10, which are not connected, and has no USB DFU mode. PB2 (BOOT1) is also unconnected. Switching BOOT0 high and power-cycling is still useful to regain SWD access when firmware has disabled it.
+SW1 selects BOOT0. Low (GND) boots from flash; high starts the built-in bootloader after a reset. BOOT1 (PB2) is held low by R6, as the bootloader requires. The STM32F103 bootloader works over USART1 only (the USART header); it has no USB DFU mode.
 
 ## 7. Power Supply
 
@@ -154,8 +154,9 @@ These values reflect JLCPCB's standard capability limits at the time of design a
 
 1. **Power:** Connect a Micro-USB cable to supply 5 V to the board.
 2. **Programming via SWD:** Connect an ST-Link or compatible debug probe to the 4-pin SWD header and flash using STM32CubeProgrammer, OpenOCD, or an equivalent toolchain.
-3. **Serial communication:** Use the USART header (USART1 remapped to PB6/PB7, 3.3 V logic) for UART-based debugging or communication.
-4. **I2C peripherals:** Connect external I2C devices to the I2C header (SDA, SCL, 3.3V, GND).
+3. **Programming via USART:** Connect a 3.3 V USB-to-serial adapter to the USART header, set SW1 to BOOT0 high, press RESET, and flash with STM32CubeProgrammer (UART). Set SW1 back to low and press RESET to run the program.
+4. **Serial communication:** Use the USART header (USART1 on PA9/PA10, 3.3 V logic) for UART-based debugging or communication.
+5. **I2C peripherals:** Connect external I2C devices to the I2C header (SDA, SCL, 3.3V, GND).
 
 ## 10. Repository Structure
 
@@ -189,13 +190,15 @@ The schematic and PCB live together under `hardware/kicad/` because KiCad expect
 | Reference | Component | Description |
 |---|---|---|
 | U1 | AMS1117-3.3 | 3.3 V LDO regulator |
-| U2 | STM32F103C8Tx or CBTx | LQFP48 microcontroller. The schematic and `bom.csv` currently list the C8 (64 KB flash); the CB (128 KB) is pin-compatible |
-| Y1 | Crystal, 3225 | HSE oscillator with 10 pF load capacitors C11/C12, calculated for a 10 pF crystal. The frequency is not specified yet; 8 MHz is the usual choice for USB |
+| U2 | STM32F103CBTx | LQFP48 microcontroller, 128 KB flash. The C8 (64 KB) is pin-compatible |
+| Y1 | 8 MHz crystal, 3225 | HSE oscillator. Choose a part with 10 pF load capacitance to match C11/C12 (10 pF) |
 | D1 | LED (red) | Power indicator |
 | FB1 | Ferrite bead | VDDA supply filtering |
 | — | Decoupling capacitors | Distributed across VDD/VDDA per ST reference design |
 | — | Micro-USB connector | USB power and data |
 | SW1 | PCM12 slide switch | BOOT0 |
+| SW2 | Omron B3U-1000P push button | RESET |
+| C9 | 10 µF, 0805 | 5 V input capacitor; USB allows at most 10 µF on VBUS |
 | — | Pin headers (4-pin, ×3) | USART, SWD, I2C |
 
 The table above is a summary; the exported CAD bill of materials with quantities and footprints is included as [`hardware/bom.csv`](hardware/bom.csv). Add manufacturer part numbers and LCSC/Digi-Key codes to that file before ordering JLCPCB SMT assembly.
@@ -206,6 +209,7 @@ The table above is a summary; the exported CAD bill of materials with quantities
 |---|---|---|
 | 0.1 | 2026-07-29 | Initial release |
 | 0.2 | 2026-12-28 | USART1 TX/RX labels corrected (PB6 is TX, PB7 is RX); board edge moved so the USB connector overhangs it as Würth specifies; stray copper removed; JLCPCB rule file and USB 3D model load again; connector tables in this README corrected; manufacturing files regenerated |
+| 0.3 | 2026-12-28 | Reset button; USART header moved to PA9/PA10 and BOOT1 pulled down, so the serial bootloader works; USB shield grounded; C9 reduced to 10 µF; pin names on the silkscreen; MCU set to CBTx and crystal to 8 MHz |
 
 ## 13. License
 
